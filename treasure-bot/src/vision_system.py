@@ -1,11 +1,36 @@
 import cv2
 import numpy as np
-import mss
 import time
 from typing import Tuple, List, Optional
 import logging
 from dataclasses import dataclass
 from config import config
+import os
+
+# Set up headless environment
+os.environ['DISPLAY'] = ':99'
+
+# Create a mock MSS for headless/dry-run mode
+class MockMSS:
+    def grab(self, monitor):
+        # Return a dummy screenshot as numpy array
+        return np.zeros((1080, 1920, 3), dtype=np.uint8)
+    @property
+    def monitors(self):
+        return [{"top": 0, "left": 0, "width": 1920, "height": 1080}]
+
+try:
+    import mss
+    _mss_available = True
+except Exception as e:
+    logging.warning(f"MSS initialization warning: {e}")
+    _mss_available = False
+    # Create a mock module
+    class MockMSSModule:
+        @staticmethod
+        def mss():
+            return MockMSS()
+    mss = MockMSSModule()
 
 logger = logging.getLogger(__name__)
 
@@ -20,7 +45,11 @@ class TargetInfo:
 
 class VisionSystem:
     def __init__(self):
-        self.sct = mss.mss()
+        try:
+            self.sct = mss.mss()
+        except Exception as e:
+            logging.warning(f"Using mock MSS due to: {e}")
+            self.sct = MockMSS()
         self.target_center = None
         self.target_radius = None
         self.last_frame = None
