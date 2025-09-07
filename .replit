@@ -28,15 +28,15 @@ author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "workflow.run"
-args = "Treasure Bot"
+args = "Treasure Bot Setup Check"
 
 [[workflows.workflow]]
-name = "Treasure Bot"
+name = "Treasure Bot Setup Check"
 author = "agent"
-
-[workflows.workflow.metadata]
-outputType = "console"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "cd treasure-bot && DISPLAY=:99 python src/main.py --dry-run"
+args = "cd treasure-bot && python src/main.py --dry-run"
+
+[workflows.workflow.metadata]
+outputType = "console"
