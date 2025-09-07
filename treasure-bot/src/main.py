@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'src'))
 from game_controller import GameController
 from config import BotConfig
 
-def setup_logging():
+def setup_logging(config):
     """Setup logging configuration"""
     log_dir = Path("logs")
     log_dir.mkdir(exist_ok=True)
@@ -48,7 +48,7 @@ def main():
         config = BotConfig()
     
     # Setup logging
-    setup_logging()
+    setup_logging(config)
     logger = logging.getLogger(__name__)
     
     if args.debug:

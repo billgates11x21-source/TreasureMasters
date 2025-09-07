@@ -1,9 +1,32 @@
 import time
 import random
-import pyautogui
 import numpy as np
 from typing import Optional
 import logging
+import os
+
+# Set up headless environment for pyautogui
+os.environ['DISPLAY'] = ':99'
+
+try:
+    import pyautogui
+    # Disable pyautogui fail-safe for headless environment
+    pyautogui.FAILSAFE = False
+except Exception as e:
+    logging.warning(f"PyAutoGUI initialization warning: {e}")
+    # Create a mock pyautogui for dry-run mode
+    class MockPyAutoGUI:
+        @staticmethod
+        def size():
+            return (1920, 1080)
+        @staticmethod 
+        def click(*args, **kwargs):
+            pass
+        @staticmethod
+        def screenshot(*args, **kwargs):
+            return None
+    pyautogui = MockPyAutoGUI()
+
 from vision_system import VisionSystem, TargetInfo
 from ad_handler import AdHandler
 from token_optimizer import TokenOptimizer

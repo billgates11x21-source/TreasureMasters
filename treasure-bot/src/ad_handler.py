@@ -1,10 +1,32 @@
 import cv2
 import numpy as np
-import pyautogui
 import time
 import logging
+import os
 from typing import List, Tuple, Optional
 from dataclasses import dataclass
+
+# Set up headless environment for pyautogui
+os.environ['DISPLAY'] = ':99'
+
+try:
+    import pyautogui
+    # Disable pyautogui fail-safe for headless environment
+    pyautogui.FAILSAFE = False
+except Exception as e:
+    logging.warning(f"PyAutoGUI initialization warning: {e}")
+    # Create a mock pyautogui for dry-run mode
+    class MockPyAutoGUI:
+        @staticmethod
+        def size():
+            return (1920, 1080)
+        @staticmethod 
+        def click(*args, **kwargs):
+            pass
+        @staticmethod
+        def screenshot(*args, **kwargs):
+            return None
+    pyautogui = MockPyAutoGUI()
 
 @dataclass
 class AdButton:
