@@ -14,7 +14,7 @@ from pathlib import Path
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'src'))
 
 from game_controller import GameController
-from config import config
+from config import BotConfig
 
 def setup_logging():
     """Setup logging configuration"""
@@ -43,7 +43,9 @@ def main():
     
     # Load custom config if provided
     if args.config:
-        config = config.load(args.config)
+        config = BotConfig.load(args.config)
+    else:
+        config = BotConfig()
     
     # Setup logging
     setup_logging()
