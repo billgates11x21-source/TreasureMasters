@@ -1,0 +1,1 @@
+{'role': 'user', 'content': '<tool_result> <see-image> ToolResult(success=True, output="Successfully loaded the image \'treasure masters/Screenshot_2025-09-06-07-26-52-20_eea6ec067d7ef074a80f86a5565e8703 (1).jpg\'.") </see-image> </tool_result>'}

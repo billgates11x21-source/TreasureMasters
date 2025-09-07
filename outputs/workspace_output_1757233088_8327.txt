@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/workspace/treasure-bot/test_bot.py", line 16, in <module>
+    from game_controller import GameController
+  File "/workspace/treasure-bot/src/game_controller.py", line 1
+    rt        stats = self.get_performance_stats()        optimization_report = self.optimizer.generate_optimization_report()                logger.info("=" * 60)        logger.info("BOT EXECUTION COMPLETE")        logger.info("=" * 60)        logger.info(f"Total runtime: {stats['runtime_minutes']:.1f} minutes")        logger.info(f"Total shots fired: {stats['total_shots']:,}")        logger.info(f"Total tokens earned: {stats['total_tokens']:,}")        logger.info(f"Tokens per hour: {stats['tokens_per_hour']:.0f}")        logger.info(f"Final strategy: Risk Level {stats['current_strategy']['risk_level']}")                if optimization_report:            logger.info("Optimization Summary:")            logger.info(f"  Peak tokens/hour: {optimization_report.get('peak_tokens_per_hour', 0):.0f}")            logger.info(f"  Average tokens/hour: {optimization_report.get('average_tokens_per_hour', 0):.0f}")                return stats
+                      ^^^^^^^^^^^^
+SyntaxError: invalid syntax

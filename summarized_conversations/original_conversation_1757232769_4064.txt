@@ -1,0 +1,1 @@
+{'role': 'assistant', 'content': 'Let me examine the game screenshots to understand the interface and identify key elements for the bot.\n\n\n<function_calls>\n<see-image file_path="treasure masters/Screenshot_2025-09-06-07-26-36-70_eea6ec067d7ef074a80f86a5565e8703 (1).jpg">\n</see-image>\n</function_calls>'}

@@ -1,0 +1,1 @@
+{'role': 'assistant', 'content': '<function_calls>\n<see-image file_path="treasure masters/Screenshot_2025-09-06-07-29-11-45_eea6ec067d7ef074a80f86a5565e8703 (1).jpg">\n</see-image>\n</function_calls>'}
